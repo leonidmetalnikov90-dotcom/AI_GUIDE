@@ -1,0 +1,14 @@
+{
+  "name": "ai-guide",
+  "version": "1.0.0",
+  "description": "Учебник «Как устроен цифровой мир»: страница с кликабельными схемами",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node start.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

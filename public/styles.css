@@ -1,0 +1,321 @@
+/* Плоский стиль: без градиентов и теней. Цвета блоков — из плана. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #1f1f1f;
+  --muted: #5e5e5e;
+  --line: rgba(128, 128, 128, .45);
+  --edge: #8a8a8a;
+  --overlay: rgba(0, 0, 0, .35);
+
+  --purple-fill: #EEEDFE;
+  --purple-stroke: #534AB7;
+  --purple-text: #3C3489;
+  --teal-fill: #E1F5EE;
+  --teal-stroke: #0F6E56;
+  --teal-text: #085041;
+
+  --focus: #534AB7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --text: #ececec;
+    --muted: #a9a9ad;
+    --edge: #8e8e93;
+    --overlay: rgba(0, 0, 0, .6);
+
+    --purple-fill: #3C3489;
+    --purple-stroke: #AFA9EC;
+    --purple-text: #EEEDFE;
+    --teal-fill: #085041;
+    --teal-stroke: #5DCAA5;
+    --teal-text: #E1F5EE;
+
+    --focus: #AFA9EC;
+  }
+}
+
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.panel-open { overflow: hidden; }
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 12px 48px;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+
+.hint {
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.map { margin: 0 0 28px; }
+
+.map h2 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.map-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ——— Блоки схемы ——— */
+
+.box, .edge-label {
+  cursor: pointer;
+  transition: opacity .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.box:hover, .box:focus-visible,
+.edge-label:hover, .edge-label:focus-visible { opacity: .65; }
+
+.box:focus, .edge-label:focus { outline: none; }
+
+.box rect {
+  stroke-width: .5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.box:focus-visible rect,
+.edge-label:focus-visible .hit {
+  stroke: var(--focus);
+  stroke-width: 2px;
+}
+
+.box .t { font-size: 14px; font-weight: 500; }
+.box .s { font-size: 12px; }
+
+.tone-neutral rect { fill: var(--bg); stroke: var(--line); }
+.tone-neutral .t { fill: var(--text); }
+.tone-neutral .s { fill: var(--muted); }
+
+.tone-purple rect { fill: var(--purple-fill); stroke: var(--purple-stroke); }
+.tone-purple text { fill: var(--purple-text); }
+
+.tone-teal rect { fill: var(--teal-fill); stroke: var(--teal-stroke); }
+.tone-teal text { fill: var(--teal-text); }
+
+/* ——— Стрелки ——— */
+
+.edge {
+  stroke: var(--edge);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.arrowhead {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edge-text {
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+.edge-label .edge-text {
+  text-decoration: underline dotted;
+}
+
+.edge-label .hit {
+  fill: transparent;
+  stroke: none;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ——— Кнопка внизу ——— */
+
+.big-question {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  border: .5px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+
+.big-question:hover, .big-question:focus-visible { opacity: .65; }
+
+.big-question:focus-visible,
+.chip:focus-visible,
+.panel-close:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ——— Справка ——— */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--overlay);
+}
+
+.panel {
+  position: fixed;
+  z-index: 11;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (min-width: 768px) {
+  .panel {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 400px;
+    border-left: .5px solid var(--line);
+    animation: slide-left .2s ease-out;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 80vh;
+    border-top: .5px solid var(--line);
+    border-radius: 16px 16px 0 0;
+    animation: slide-up .2s ease-out;
+  }
+}
+
+@keyframes slide-left { from { transform: translateX(100%); } }
+@keyframes slide-up { from { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+  .box, .edge-label, .big-question { transition: none; }
+}
+
+.panel-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 16px 12px 20px;
+  background: var(--bg);
+  border-bottom: .5px solid var(--line);
+}
+
+.panel-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.panel-head h2 {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.panel-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -8px -4px 0 0;
+  font-size: 1.125rem;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.panel-close:hover { color: var(--text); }
+
+.panel-content { padding: 16px 20px 32px; }
+
+.panel-summary {
+  margin: 0 0 16px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.panel-body p { margin: 0 0 12px; }
+
+.panel h3 {
+  margin: 0 0 6px;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel-analogy {
+  margin: 20px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--purple-fill);
+}
+
+.panel-analogy h3,
+.panel-analogy p { color: var(--purple-text); }
+
+.panel-analogy p { margin: 0; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: .9375rem;
+  color: var(--text);
+  background: transparent;
+  border: .5px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+
+.chip:hover { opacity: .65; }

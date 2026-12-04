@@ -85,6 +85,26 @@ h1 {
   height: auto;
 }
 
+.scroll-hint { display: none; }
+
+/* На узком телефоне схема не сжимается мельче 560px (текст ~11.5px),
+   а листается вбок внутри своей рамки — сама страница вбок не едет. */
+@media (max-width: 583.98px) {
+  .map-svg {
+    overflow-x: auto;
+    margin: 0 -12px;
+    padding: 0 12px 4px;
+    overscroll-behavior-x: contain;
+  }
+  .map-svg svg { min-width: 560px; }
+  .scroll-hint {
+    display: block;
+    margin: -4px 0 6px;
+    font-size: .8125rem;
+    color: var(--muted);
+  }
+}
+
 /* ——— Блоки схемы ——— */
 
 .box, .edge-label {

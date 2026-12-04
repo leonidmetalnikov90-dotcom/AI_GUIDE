@@ -70,10 +70,13 @@ test('SVG на всю ширину, со стрелкой-маркером на 
 });
 
 test('у контейнера скругление 20 и пунктир, у блоков скругление 8', () => {
-  const svg = renderMapSvg(MAPS.find((m) => m.id === 'where-claude-lives'), NODES);
-  assert.equal(count(svg, 'rx="20"'), 1);
-  assert.equal(count(svg, 'stroke-dasharray="6 4"'), 1);
-  assert.equal(count(svg, 'rx="8"'), 11);
+  for (const map of MAPS) {
+    const svg = renderMapSvg(map, NODES);
+    const containers = map.boxes.filter((b) => b.kind === 'container').length;
+    assert.equal(count(svg, 'rx="20"'), containers, `${map.id}: контейнеры`);
+    assert.equal(count(svg, 'stroke-dasharray="6 4"'), containers, `${map.id}: пунктир`);
+    assert.equal(count(svg, 'rx="8"'), map.boxes.length - containers, `${map.id}: блоки`);
+  }
 });
 
 test('тон блока — только purple, teal или neutral', () => {

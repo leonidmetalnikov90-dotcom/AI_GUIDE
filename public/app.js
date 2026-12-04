@@ -102,10 +102,13 @@ function init() {
     section.className = 'map';
     const h2 = document.createElement('h2');
     h2.textContent = map.title;
+    const hint = document.createElement('p');
+    hint.className = 'scroll-hint';
+    hint.textContent = 'Схему можно листать вбок →';
     const holder = document.createElement('div');
     holder.className = 'map-svg';
     holder.innerHTML = renderMapSvg(map, NODES); // весь текст внутри уже экранирован
-    section.append(h2, holder);
+    section.append(h2, hint, holder);
     mapsEl.append(section);
   }
 

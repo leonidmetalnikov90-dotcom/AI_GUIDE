@@ -24,8 +24,8 @@ function parseViewBox(vb) {
   return { x, y, w, h };
 }
 
-test('в учебнике ровно 11 узлов из плана', () => {
-  assert.deepEqual(Object.keys(NODES).sort(), [...PLAN_IDS].sort());
+test('в учебнике есть все 11 узлов из плана (новые добавлять можно)', () => {
+  for (const id of PLAN_IDS) assert.ok(NODES[id], `нет узла ${id}`);
 });
 
 for (const [id, node] of Object.entries(NODES)) {

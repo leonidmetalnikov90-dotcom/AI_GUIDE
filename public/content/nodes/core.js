@@ -178,7 +178,7 @@ export default {
       { term: 'Кластер', def: 'Тысячи GPU, связанных быстрой сетью в один огромный вычислитель, — на таких обучают модели.' },
       { term: 'Квантизация', def: 'Хранение весов в меньшем числе бит, чтобы модель влезла в память ценой немного точности.' },
     ],
-    related: ['server', 'claude'],
+    related: ['server', 'claude', 'weights', 'kv-cache'],
   },
 
   claude: {
@@ -280,12 +280,12 @@ export default {
       code: '$ git add .\n$ git commit -m "Бот запоминает имя клиента"\n$ git push origin main',
     },
     terms: [
-      { term: 'Pull request', def: 'Предложение влить изменения из ветки в основную, с обсуждением и проверкой.' },
+      { term: 'Fork', def: 'Копия чужого репозитория в вашем аккаунте для собственных правок.' },
       { term: 'main', def: 'Главная ветка проекта, её обычно и запускает хостинг.' },
       { term: 'Клонировать', def: 'Скачать себе копию репозитория вместе со всей историей.' },
       { term: '.gitignore', def: 'Список файлов, которые не попадут на GitHub, например файл с секретами.' },
     ],
-    related: ['git-push', 'autodeploy', 'railway', 'secrets'],
+    related: ['git-push', 'pull-request', 'autodeploy', 'secrets'],
   },
 
   railway: {

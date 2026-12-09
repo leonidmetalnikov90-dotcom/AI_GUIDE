@@ -284,10 +284,10 @@ export default {
     terms: [
       { term: 'stdout', def: 'Стандартный вывод программы, его хостинг и собирает в логи.' },
       { term: 'Алерт', def: 'Автоматическое уведомление, когда метрика вышла за порог.' },
-      { term: 'Healthcheck', def: 'Специальный адрес, по которому хостинг проверяет, что программа жива.' },
+      { term: 'Уровень лога', def: 'Метка важности записи: debug, info, warn или error.' },
       { term: 'Код 5xx', def: 'Ошибки на стороне сервера: 500, 502, 503 — проблема у вас, а не у клиента.' },
     ],
-    related: ['railway', 'bot', 'autodeploy'],
+    related: ['railway', 'bot', 'release-check'],
   },
 
   // ——— Механизмы: кликабельные стрелки ———
@@ -321,7 +321,7 @@ export default {
       code: '$ git push origin main\nEnumerating objects: 7, done.\nWriting objects: 100% (4/4), 512 bytes, done.\nTo github.com:you/bot.git\n   a1b2c3d..e4f5a6b  main -> main',
     },
     terms: [
-      { term: 'Коммит', def: 'Сохранённый снимок изменений с описанием, автором и временем.' },
+      { term: 'Force push', def: 'Перезапись истории на сервере, опасна: может стереть чужие коммиты.' },
       { term: 'origin', def: 'Имя удалённого репозитория по умолчанию, обычно это GitHub.' },
       { term: 'Fast-forward', def: 'Случай, когда новые коммиты просто продолжают историю и конфликтов нет.' },
     ],

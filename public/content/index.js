@@ -21,6 +21,9 @@
 
 import core from './nodes/core.js';
 import project from './nodes/project.js';
+import request from './nodes/request.js';
+import web from './nodes/web.js';
+import cicd from './nodes/cicd.js';
 import { MAPS } from './maps.js';
 import { DIAGNOSTICS } from './diagnostics.js';
 
@@ -35,5 +38,5 @@ function merge(...parts) {
   return out;
 }
 
-export const NODES = merge(core, project);
+export const NODES = merge(core, project, request, web, cicd);
 export { MAPS, DIAGNOSTICS };

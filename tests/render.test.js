@@ -66,7 +66,13 @@ test('SVG на всю ширину, со стрелкой-маркером на 
     assert.match(svg, new RegExp(`viewBox="${map.viewBox}"`));
     assert.match(svg, /<marker /);
     assert.equal(count(svg, `marker-end="url(#arrow-${map.id})"`), map.edges.length);
+    assert.equal(count(svg, `marker-start="url(#arrow-${map.id})"`), map.edges.filter((e) => e.both).length);
   }
+});
+
+test('схема «Путь проекта» показывает бота, API и Telegram', () => {
+  const svg = renderMapSvg(MAPS.find((m) => m.id === 'project-path'), NODES);
+  for (const id of ['bot', 'api', 'telegram']) assert.match(svg, new RegExp(`data-node="${id}"`));
 });
 
 test('у контейнера скругление 20 и пунктир, у блоков скругление 8', () => {

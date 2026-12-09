@@ -51,6 +51,19 @@ for (const [id, node] of Object.entries(NODES)) {
     assert.equal(sentenceCount(node.analogy), 1, `${id}: аналогия — одна фраза`);
   });
 
+  test(`узел ${id}: термины (если есть) — 2–4 штуки, определение одной фразой`, () => {
+    if (node.terms === undefined) return;
+    assert.ok(Array.isArray(node.terms), `${id}.terms — массив`);
+    assert.ok(node.terms.length >= 2 && node.terms.length <= 4, `${id}: терминов ${node.terms.length}`);
+    for (const t of node.terms) {
+      assert.ok(typeof t.term === 'string' && t.term.trim(), `${id}: пустой термин`);
+      assert.ok(typeof t.def === 'string' && t.def.trim(), `${id}: пустое определение «${t.term}»`);
+      assert.equal(sentenceCount(t.def), 1, `${id}: «${t.term}» — определение одной фразой`);
+      assert.ok(wordCount(t.def) <= 20, `${id}: «${t.term}» — определение до 20 слов`);
+      assert.doesNotMatch(t.term + t.def, /[<>]/, `${id}: в термине есть < или >`);
+    }
+  });
+
   test(`узел ${id}: обычный текст без HTML`, () => {
     const all = [...TEXT_FIELDS.map((f) => node[f]), ...node.body];
     for (const s of all) assert.doesNotMatch(s, /[<>]/, `${id}: в тексте есть < или >`);

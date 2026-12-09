@@ -88,8 +88,10 @@ export function renderMapSvg(map, nodes) {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="${map.viewBox}" role="group" aria-label="${escapeXml(map.title)}">` +
     marker +
+    // Рамки-контейнеры под стрелками, иначе их фон закроет стрелки внутри.
+    map.boxes.filter((b) => b.kind === 'container').map((b) => renderBox(b, nodes)).join('') +
     map.edges.map((e, i) => renderEdge(e, i, markerId)).join('') +
-    map.boxes.map((b) => renderBox(b, nodes)).join('') +
+    map.boxes.filter((b) => b.kind !== 'container').map((b) => renderBox(b, nodes)).join('') +
     notes.join('') +
     `</svg>`
   );

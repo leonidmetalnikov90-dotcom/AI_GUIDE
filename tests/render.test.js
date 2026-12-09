@@ -116,3 +116,14 @@ test('sanitizeState оставляет только известные карт�
   assert.deepEqual(sanitizeState('мусор', NODES).studied, {});
   assert.equal(sanitizeState({ mode: 'hack' }, NODES).mode, 'simple');
 });
+
+test('рамки-контейнеры рисуются раньше стрелок, чтобы не закрывать их', () => {
+  for (const map of MAPS) {
+    const svg = renderMapSvg(map, NODES);
+    const firstEdge = svg.indexOf('class="edge-g"');
+    for (const b of map.boxes.filter((x) => x.kind === 'container')) {
+      const at = svg.indexOf(`data-node="${b.node}"`);
+      assert.ok(firstEdge === -1 || at < firstEdge, `${map.id}: контейнер ${b.node} поверх стрелок`);
+    }
+  }
+});

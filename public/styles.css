@@ -71,12 +71,36 @@ h1 {
   margin: 0 0 24px;
 }
 
-.map { margin: 0 0 28px; }
+.map { margin: 0 0 36px; }
 
-.map h2 {
+.map, .block-section, .diag { scroll-margin-top: 16px; }
+@media (min-width: 768px) {
+  .map, .block-section, .diag { scroll-margin-top: 72px; }
+}
+
+.map-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.map h2, .block-section h2 {
   font-size: 1.125rem;
   font-weight: 500;
   margin: 0 0 8px;
+}
+
+.map-progress {
+  flex: none;
+  font-size: .8125rem;
+  color: var(--muted);
+}
+
+.map-lead {
+  margin: -4px 0 12px;
+  font-size: .9375rem;
+  color: var(--muted);
 }
 
 .map-svg svg {
@@ -85,10 +109,11 @@ h1 {
   height: auto;
 }
 
-.scroll-hint { display: none; }
+.map-tools { display: none; }
 
 /* На узком телефоне схема не сжимается мельче 560px (текст ~11.5px),
-   а листается вбок внутри своей рамки — сама страница вбок не едет. */
+   а листается вбок внутри своей рамки — сама страница вбок не едет.
+   Кнопка «Вписать в экран» показывает схему целиком. */
 @media (max-width: 583.98px) {
   .map-svg {
     overflow-x: auto;
@@ -97,9 +122,16 @@ h1 {
     overscroll-behavior-x: contain;
   }
   .map-svg svg { min-width: 560px; }
-  .scroll-hint {
-    display: block;
+  .map-svg.fit svg { min-width: 0; }
+  .map-tools {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
     margin: -4px 0 6px;
+  }
+  .scroll-hint {
+    margin: 0;
     font-size: .8125rem;
     color: var(--muted);
   }
@@ -173,6 +205,21 @@ h1 {
   vector-effect: non-scaling-stroke;
 }
 
+.edge-label .hit-line {
+  stroke: transparent;
+  stroke-width: 16px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Пошаговый режим и подсветка «Показать на схеме». */
+.stepping .box, .stepping .edge-g { opacity: .25; transition: opacity .2s; }
+.stepping .is-active, .stepping .is-active .box { opacity: 1; }
+.stepping .is-active rect:not(.hit) { stroke: var(--focus); stroke-width: 2px; }
+
+.flash { animation: flash .7s ease-in-out 3; }
+.flash rect:not(.hit) { stroke: var(--focus); stroke-width: 2px; }
+@keyframes flash { 50% { opacity: .35; } }
+
 /* ——— Кнопка внизу ——— */
 
 .big-question {
@@ -245,7 +292,8 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   .panel { animation: none; }
-  .box, .edge-label, .big-question { transition: none; }
+  .box, .edge-label, .big-question, .stepping .box, .stepping .edge-g { transition: none; }
+  .flash { animation: none; }
 }
 
 .panel-head {
@@ -288,6 +336,25 @@ h1 {
 
 .panel-close:hover { color: var(--text); }
 
+.panel-back { display: block; margin: 0 0 2px; padding: 4px 0; }
+
+.panel-grip { display: none; }
+
+@media (max-width: 767.98px) {
+  .panel-head { touch-action: none; padding-top: 22px; }
+  .panel-grip {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: var(--line);
+  }
+}
+
 .panel-content { padding: 16px 20px 32px; }
 
 .panel-summary {
@@ -307,10 +374,16 @@ h1 {
   color: var(--muted);
 }
 
-.panel-terms { margin: 20px 0 0; }
-.panel-terms dl { margin: 0; }
-.panel-terms dt { font-weight: 500; }
-.panel-terms dd { margin: 0 0 10px; color: var(--muted); }
+
+.panel-block { margin: 20px 0 0; }
+.panel-dl { margin: 0; }
+.panel-dl dt, .b-title { font-weight: 500; }
+.panel-dl dd { margin: 0 0 10px; color: var(--muted); }
+
+.panel-list { margin: 0; padding: 0; list-style: none; }
+.panel-list li { margin: 0 0 10px; }
+.b-title { display: block; }
+.b-text { color: var(--muted); }
 
 .panel-analogy {
   margin: 20px 0;
@@ -344,3 +417,295 @@ h1 {
 }
 
 .chip:hover { opacity: .65; }
+
+/* ——— Переключатель «Просто / Под капотом» ——— */
+
+.mode-switch {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0 0 14px;
+  padding: 2px;
+  border: .5px solid var(--line);
+  border-radius: 999px;
+}
+
+.mode-switch button {
+  min-height: 32px;
+  padding: 4px 14px;
+  font: inherit;
+  font-size: .875rem;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mode-switch button[aria-pressed="true"] {
+  color: var(--purple-text);
+  background: var(--purple-fill);
+}
+
+/* ——— Пример вживую, изучено, заметка ——— */
+
+.panel-example summary,
+.panel-note summary {
+  cursor: pointer;
+  font-size: .9375rem;
+  font-weight: 500;
+}
+
+.panel-example pre {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font: .8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  border: .5px solid var(--line);
+  border-radius: 8px;
+}
+
+.panel-own {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: .5px solid var(--line);
+}
+
+.chip.studied[aria-pressed="true"] {
+  color: var(--teal-text);
+  background: var(--teal-fill);
+  border-color: var(--teal-stroke);
+}
+
+.panel-note { margin: 14px 0 0; }
+
+.field, .panel-note textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: .9375rem;
+  color: var(--text);
+  background: var(--bg);
+  border: .5px solid var(--line);
+  border-radius: 8px;
+}
+
+.panel-note textarea { margin-top: 8px; resize: vertical; }
+
+.field:focus-visible, .panel-note textarea:focus-visible,
+.text-btn:focus-visible, .nav-link:focus-visible, .term-link:focus-visible,
+.step-btn:focus-visible, .search-item:focus-visible, .mode-switch button:focus-visible,
+.panel-example summary:focus-visible, .panel-note summary:focus-visible, .diag summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ——— Мелкие текстовые кнопки ——— */
+
+.text-btn {
+  padding: 6px 0;
+  font: inherit;
+  font-size: .875rem;
+  color: var(--muted);
+  background: none;
+  border: none;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-btn:hover { color: var(--text); }
+
+/* ——— Верхняя полоса: поиск и якоря ——— */
+
+.topbar {
+  position: relative;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: .5px solid var(--line);
+}
+
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 12px;
+}
+
+.search { position: relative; flex: 1 1 220px; order: 2; }
+
+.search input {
+  width: 100%;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: .9375rem;
+  color: var(--text);
+  background: var(--bg);
+  border: .5px solid var(--line);
+  border-radius: 8px;
+}
+
+.search input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 6;
+  max-height: 60vh;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--bg);
+  border: .5px solid var(--line);
+  border-radius: 8px;
+}
+
+.search-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.search-item:hover { opacity: .65; }
+.search-title { display: block; font-weight: 500; }
+.search-sub, .search-empty { display: block; font-size: .8125rem; color: var(--muted); }
+.search-empty { margin: 0; padding: 8px 10px; }
+
+.nav-links {
+  display: flex;
+  flex: 1 1 100%;
+  order: 1;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-link {
+  flex: none;
+  padding: 4px 12px;
+  font-size: .8125rem;
+  color: var(--text);
+  text-decoration: none;
+  border: .5px solid var(--line);
+  border-radius: 999px;
+  transition: opacity .15s;
+}
+
+.nav-link:hover { opacity: .65; }
+
+/* ——— Пошаговый режим ——— */
+
+.stepper { margin: 6px 0 0; }
+
+.step-ui {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: .5px solid var(--line);
+  border-radius: 8px;
+}
+
+.step-text { flex: 1; margin: 0; font-size: .9375rem; }
+
+.step-btn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font: inherit;
+  font-size: 1.125rem;
+  color: var(--text);
+  background: transparent;
+  border: .5px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.step-btn:disabled { opacity: .35; cursor: default; }
+
+/* ——— Поломки, словарь, подвал ——— */
+
+.block-section { margin: 40px 0 0; }
+
+.block-section h3, .diag h3 {
+  margin: 14px 0 6px;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.diag {
+  margin: 0 0 8px;
+  border: .5px solid var(--line);
+  border-radius: 8px;
+}
+
+.diag summary {
+  padding: 12px 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.diag-body { padding: 0 14px 14px; }
+.diag-body > h3:first-child { margin-top: 0; }
+.diag-body p { margin: 0; }
+.diag-fix { margin: 0; padding-left: 20px; }
+.diag-fix li { margin: 0 0 4px; }
+
+.glossary { margin: 12px 0 0; }
+
+.g-item {
+  padding: 10px 0;
+  border-bottom: .5px solid var(--line);
+}
+
+.term-link {
+  padding: 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.term-link:hover { opacity: .65; }
+
+.g-item dd { margin: 2px 0 0; color: var(--muted); }
+.g-item .text-btn { padding: 0; }
+
+.page-foot {
+  margin: 40px 0 0;
+  padding-top: 16px;
+  font-size: .875rem;
+  color: var(--muted);
+  border-top: .5px solid var(--line);
+}
+
+.page-foot p { margin: 0; }
+
+/* На компьютере полоса прилипает к верху и умещается в одну строку,
+   на телефоне уезжает вместе со страницей, чтобы не отнимать экран. */
+@media (min-width: 768px) {
+  .topbar { position: sticky; top: 0; }
+  .nav-links { flex: 1 1 auto; }
+  .search { flex: 0 0 240px; }
+}

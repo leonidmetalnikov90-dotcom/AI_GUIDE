@@ -307,6 +307,11 @@ h1 {
   color: var(--muted);
 }
 
+.panel-terms { margin: 20px 0 0; }
+.panel-terms dl { margin: 0; }
+.panel-terms dt { font-weight: 500; }
+.panel-terms dd { margin: 0 0 10px; color: var(--muted); }
+
 .panel-analogy {
   margin: 20px 0;
   padding: 12px 14px;

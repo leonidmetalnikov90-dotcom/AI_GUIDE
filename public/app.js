@@ -55,7 +55,8 @@ function renderBox(box, nodes) {
 }
 
 function renderEdge(edge, markerId) {
-  const line = `<line class="edge" x1="${edge.x1}" y1="${edge.y1}" x2="${edge.x2}" y2="${edge.y2}" marker-end="url(#${markerId})"/>`;
+  const start = edge.both ? ` marker-start="url(#${markerId})"` : '';
+  const line = `<line class="edge" x1="${edge.x1}" y1="${edge.y1}" x2="${edge.x2}" y2="${edge.y2}"${start} marker-end="url(#${markerId})"/>`;
   if (!edge.label) return line;
 
   const text = `<text class="edge-text" x="${edge.labelX}" y="${edge.labelY}" dominant-baseline="central">${escapeXml(edge.label)}</text>`;
@@ -76,7 +77,7 @@ export function renderMapSvg(map, nodes) {
   const markerId = `arrow-${map.id}`;
   const marker =
     `<defs><marker id="${markerId}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" ` +
-    `markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" class="arrowhead"/></marker></defs>`;
+    `markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" class="arrowhead"/></marker></defs>`;
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="${map.viewBox}" role="group" aria-label="${escapeXml(map.title)}">` +
@@ -128,6 +129,18 @@ function init() {
         const p = document.createElement('p');
         p.textContent = text;
         return p;
+      }),
+    );
+
+    const terms = node.terms ?? [];
+    el('panel-terms-wrap').hidden = terms.length === 0;
+    el('panel-terms').replaceChildren(
+      ...terms.flatMap(({ term, def }) => {
+        const dt = document.createElement('dt');
+        dt.textContent = term;
+        const dd = document.createElement('dd');
+        dd.textContent = def;
+        return [dt, dd];
       }),
     );
 

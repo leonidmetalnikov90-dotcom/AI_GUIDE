@@ -239,8 +239,9 @@ const SIMPLE_CARDS = [
   'local-dev', 'branch', 'pull-request', 'commit', 'merge', 'docker-build', 'release-check', 'ci', 'logs',
   'regular-bot', 'trigger', 'guardrails', 'agent-loop', 'agent-plan', 'tool-calling', 'agent-verify', 'agent-memory',
   'context-window', 'mcp',
+  'paas', 'vps', 'gpu-server', 'serverless', 'ssh', 'nginx', 'docker-compose', 'local-llm', 'tunnel',
 ];
-const SIMPLE_MAPS = ['project-path', 'where-claude-lives', 'request-anatomy', 'web-project', 'code-path', 'agent-vs-bot'];
+const SIMPLE_MAPS = ['project-path', 'where-claude-lives', 'request-anatomy', 'web-project', 'code-path', 'agent-vs-bot', 'where-to-run'];
 const realWords = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const sentences = (s) => s.split(/(?<=[.!?…])\s+/).filter(Boolean);
 

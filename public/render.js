@@ -130,7 +130,7 @@ export function buildSearchIndex(nodes, diagnostics, glossary) {
   const index = [];
   for (const [id, n] of Object.entries(nodes)) {
     const terms = (n.terms ?? []).map((t) => t.term).join(' ');
-    index.push({ type: 'node', id, title: n.title, sub: n.subtitle, hay: normalize([n.title, n.subtitle, n.summary, terms].join(' ')) });
+    index.push({ type: 'node', id, title: n.title, sub: n.subtitle, hay: normalize([n.title, n.subtitle, n.summary, ...n.body, terms].join(' ')) });
   }
   for (const d of diagnostics) {
     index.push({ type: 'diag', id: d.id, title: d.title, sub: 'Разбор поломки', hay: normalize([d.title, d.symptom, d.cause].join(' ')) });

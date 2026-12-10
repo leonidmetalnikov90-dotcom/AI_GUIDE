@@ -1,12 +1,10 @@
-// Работа со страницей: схемы, шторка-справка, поиск, словарь, поломки, прогресс.
+// Работа со страницей: схемы, шторка-справка, поиск, словарь, поломки.
 // Весь контент — в ./content/, чистые функции — в ./render.js.
 import { NODES, MAPS, DIAGNOSTICS } from './content/index.js';
 import {
-  renderMapSvg, firstMapWithNode, mapProgress, buildGlossary,
-  buildSearchIndex, search, parseHash, normalize, emptyState, sanitizeState,
+  renderMapSvg, firstMapWithNode, buildGlossary, buildSearchIndex, search, parseHash, normalize, hasNode,
 } from './render.js';
 
-const STORE_KEY = 'ai-guide';
 const $ = (id) => document.getElementById(id);
 
 function make(tag, cls, text) {
@@ -21,26 +19,6 @@ function chip(nodeId) {
   b.type = 'button';
   b.dataset.node = nodeId;
   return b;
-}
-
-// ——— Прогресс и заметки (localStorage) ———
-
-let state = emptyState();
-try {
-  state = sanitizeState(JSON.parse(localStorage.getItem(STORE_KEY)), NODES);
-} catch { /* приватный режим или битые данные — начинаем с чистого листа */ }
-
-function save() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch { /* хранилище недоступно */ }
-}
-
-function refreshProgress() {
-  for (const map of MAPS) {
-    const out = document.querySelector(`#${map.id} .map-progress`);
-    if (!out) continue;
-    const { done, total } = mapProgress(map, state.studied);
-    out.textContent = `Изучено ${done} из ${total}`;
-  }
 }
 
 // ——— Схемы ———
@@ -67,7 +45,7 @@ function renderMaps() {
     section.id = map.id;
 
     const head = make('div', 'map-head');
-    head.append(make('h2', '', map.title), make('span', 'map-progress'));
+    head.append(make('h2', '', map.title));
     section.append(head);
     if (map.lead) section.append(make('p', 'map-lead', map.lead));
 
@@ -89,7 +67,6 @@ function renderMaps() {
     if (map.steps?.length) section.append(renderStepper(map, holder));
     root.append(section);
   }
-  refreshProgress();
 }
 
 // Пошаговый режим: подсвечивает узел и стрелку шага, остальное приглушает.
@@ -325,15 +302,6 @@ function fillDl(container, pairs) {
   container.replaceChildren(...pairs.flatMap(([dt, dd]) => [make('dt', '', dt), make('dd', '', dd)]));
 }
 
-function renderBody(node) {
-  const deep = state.mode === 'deep' && node.deep;
-  fillParagraphs($('panel-body'), deep ? node.deep : node.body);
-  $('panel-analogy-wrap').hidden = Boolean(deep);
-  for (const b of $('mode-switch').querySelectorAll('button')) {
-    b.setAttribute('aria-pressed', String(b.dataset.mode === (deep ? 'deep' : 'simple')));
-  }
-}
-
 function renderPanel(id) {
   const node = NODES[id];
   current = id;
@@ -342,9 +310,13 @@ function renderPanel(id) {
   $('panel-sub').textContent = node.subtitle;
   $('panel-title').textContent = node.title;
   $('panel-summary').textContent = node.summary;
+  fillParagraphs($('panel-body'), node.body);
   $('panel-analogy').textContent = node.analogy;
-  $('mode-switch').hidden = !node.deep;
-  renderBody(node);
+
+  // Всё, кроме сути, «Просто» и аналогии, — под «Подробнее».
+  $('panel-more').open = false;
+  $('panel-deep-wrap').hidden = !node.deep;
+  fillParagraphs($('panel-deep'), node.deep ?? []);
 
   $('panel-breaks-wrap').hidden = !node.breaks;
   $('panel-breaks').replaceChildren(
@@ -360,9 +332,8 @@ function renderPanel(id) {
 
   const ex = $('panel-example-wrap');
   ex.hidden = !node.example;
-  ex.open = false;
   if (node.example) {
-    $('panel-example-title').textContent = `Пример вживую: ${node.example.title}`;
+    $('panel-example-title').textContent = `Пример: ${node.example.title}`;
     $('panel-example').textContent = node.example.code;
   }
 
@@ -371,19 +342,13 @@ function renderPanel(id) {
 
   $('panel-related').replaceChildren(...node.related.map(chip));
 
-  const studied = Boolean(state.studied[id]);
-  const st = $('panel-studied');
-  st.setAttribute('aria-pressed', String(studied));
-  st.textContent = studied ? '✓ Изучено' : 'Отметить как изученное';
-  $('panel-note').value = state.notes[id] ?? '';
-  $('panel-note-wrap').open = Boolean(state.notes[id]);
 
   panel.scrollTop = 0;
   setHash(`#n=${id}`);
 }
 
 function openPanel(id, fromPanel = false) {
-  if (!NODES[id]) return;
+  if (!hasNode(NODES, id)) return;
   if (fromPanel && current && current !== id) backStack.push(current);
   if (!fromPanel) backStack = [];
   if (panel.hidden) returnFocus = document.activeElement;
@@ -417,33 +382,6 @@ function setupPanel() {
     $('panel-close').focus();
   });
 
-  $('mode-switch').addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-mode]');
-    if (!b || !current) return;
-    state.mode = b.dataset.mode;
-    save();
-    renderBody(NODES[current]);
-  });
-
-  $('panel-studied').addEventListener('click', () => {
-    if (!current) return;
-    if (state.studied[current]) delete state.studied[current];
-    else state.studied[current] = true;
-    save();
-    refreshProgress();
-    const on = Boolean(state.studied[current]);
-    $('panel-studied').setAttribute('aria-pressed', String(on));
-    $('panel-studied').textContent = on ? '✓ Изучено' : 'Отметить как изученное';
-  });
-
-  $('panel-note').addEventListener('input', (e) => {
-    if (!current) return;
-    const v = e.target.value;
-    if (v.trim()) state.notes[current] = v.slice(0, 5000);
-    else delete state.notes[current];
-    save();
-  });
-
   // Закрытие свайпом вниз на телефоне: тянем за шапку шторки.
   let startY = null;
   let dy = 0;
@@ -466,39 +404,11 @@ function setupPanel() {
   });
 }
 
-// ——— Экспорт и импорт ———
-
-function setupStorage() {
-  const status = $('store-status');
-  $('export').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const a = make('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'ai-guide-progress.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-  $('import').addEventListener('click', () => $('import-file').click());
-  $('import-file').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
-    try {
-      state = sanitizeState(JSON.parse(await file.text()), NODES);
-      save();
-      refreshProgress();
-      status.textContent = ` Загружено: ${Object.keys(state.studied).length} отметок, ${Object.keys(state.notes).length} заметок.`;
-    } catch {
-      status.textContent = ' Не получилось прочитать файл: нужен JSON, скачанный отсюда.';
-    }
-  });
-}
-
 // ——— Ссылки и клавиатура ———
 
 function handleHash() {
   const h = parseHash(location.hash);
-  if (h.node && NODES[h.node]) return openPanel(h.node);
+  if (h.node && hasNode(NODES, h.node)) return openPanel(h.node);
   if (h.diag) return openDiag(h.diag);
   if (h.anchor) {
     lastAnchor = h.anchor;
@@ -526,8 +436,9 @@ function setupGlobal() {
 
     // Tab не уходит из открытой справки за затемнение.
     if (e.key === 'Tab' && !panel.hidden) {
-      const items = [...panel.querySelectorAll('button, summary, textarea')]
-        .filter((n) => n.getClientRects().length > 0);
+      const items = [...panel.querySelectorAll('button, summary')]
+        .filter((n) => n.getClientRects().length > 0)
+        .filter((n) => n.tagName === 'SUMMARY' || !n.closest('details:not([open])'));
       const first = items[0];
       const last = items[items.length - 1];
       if (!panel.contains(document.activeElement)) {
@@ -553,7 +464,6 @@ function init() {
   renderGlossary();
   setupSearch();
   setupPanel();
-  setupStorage();
   setupGlobal();
   handleHash();
 }

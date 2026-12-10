@@ -228,6 +228,32 @@ test('блоки одной схемы не налезают друг на др�
   }
 });
 
+// ——— Простой язык ———
+// Правила для всех карточек и схем: фраза до 12 слов, на схеме до 7 блоков и шагов.
+const realWords = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+const sentences = (s) => s.split(/(?<=[.!?…])\s+/).filter(Boolean);
+
+for (const id of Object.keys(NODES)) {
+  test(`${id}: простой язык — фразы до 12 слов, «Просто» до 70 слов`, () => {
+    const node = NODES[id];
+    for (const text of [node.summary, ...node.body]) {
+      for (const sn of sentences(text)) assert.ok(realWords(sn) <= 12, `${id}: длинная фраза (${realWords(sn)} слов): «${sn}»`);
+    }
+    assert.ok(realWords(node.analogy) <= 16, `${id}: аналогия длиннее 16 слов`);
+    const total = realWords(node.body.join(' '));
+    assert.ok(total <= 70, `${id}: в «Просто» ${total} слов, нужно до 70`);
+  });
+}
+
+test('схемы: до 7 блоков и до 7 шагов', () => {
+  for (const map of MAPS) {
+    const id = map.id;
+    const boxes = map.boxes.filter((b) => b.kind !== 'container').length;
+    assert.ok(boxes <= 7, `${id}: блоков ${boxes}, нужно до 7`);
+    assert.ok(map.steps.length <= 7, `${id}: шагов ${map.steps.length}, нужно до 7`);
+  }
+});
+
 // ——— Разбор поломок ———
 
 test('разборы поломок заполнены и ссылаются на существующие карточки', () => {

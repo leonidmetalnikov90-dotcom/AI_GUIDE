@@ -46,14 +46,6 @@
       <p id="glossary-empty" class="map-lead" hidden>Ничего не нашлось.</p>
     </section>
 
-    <footer class="page-foot">
-      <p>Отметки «Изучено» и заметки хранятся только в этом браузере.
-        <button type="button" id="export" class="text-btn">Скачать JSON</button> ·
-        <button type="button" id="import" class="text-btn">Загрузить JSON</button>
-        <span id="store-status" role="status"></span>
-      </p>
-      <input type="file" id="import-file" accept="application/json,.json" hidden>
-    </footer>
   </main>
 
   <div id="overlay" class="overlay" hidden></div>
@@ -70,11 +62,6 @@
     </div>
     <div class="panel-content">
       <p id="panel-summary" class="panel-summary"></p>
-
-      <div id="mode-switch" class="mode-switch" role="group" aria-label="Глубина объяснения">
-        <button type="button" data-mode="simple" aria-pressed="true">Просто</button>
-        <button type="button" data-mode="deep" aria-pressed="false">Под капотом</button>
-      </div>
       <div id="panel-body" class="panel-body"></div>
 
       <section id="panel-analogy-wrap" class="panel-analogy">
@@ -82,38 +69,39 @@
         <p id="panel-analogy"></p>
       </section>
 
-      <section id="panel-breaks-wrap" class="panel-block" hidden>
-        <h3>Где часто ломается</h3>
-        <ul id="panel-breaks" class="panel-list"></ul>
-      </section>
+      <details id="panel-more" class="panel-more">
+        <summary>Подробнее</summary>
 
-      <section id="panel-money-wrap" class="panel-block" hidden>
-        <h3>Деньги и лимиты</h3>
-        <dl id="panel-money" class="panel-dl"></dl>
-      </section>
+        <section id="panel-deep-wrap" class="panel-block" hidden>
+          <h3>Под капотом</h3>
+          <div id="panel-deep" class="panel-body"></div>
+        </section>
 
-      <details id="panel-example-wrap" class="panel-block panel-example" hidden>
-        <summary id="panel-example-title">Пример вживую</summary>
-        <pre><code id="panel-example"></code></pre>
+        <section id="panel-breaks-wrap" class="panel-block" hidden>
+          <h3>Где часто ломается</h3>
+          <ul id="panel-breaks" class="panel-list"></ul>
+        </section>
+
+        <section id="panel-money-wrap" class="panel-block" hidden>
+          <h3>Деньги и лимиты</h3>
+          <dl id="panel-money" class="panel-dl"></dl>
+        </section>
+
+        <section id="panel-example-wrap" class="panel-block panel-example" hidden>
+          <h3 id="panel-example-title">Пример</h3>
+          <pre><code id="panel-example"></code></pre>
+        </section>
+
+        <section id="panel-terms-wrap" class="panel-block" hidden>
+          <h3>Термины</h3>
+          <dl id="panel-terms" class="panel-dl"></dl>
+        </section>
+
+        <section class="panel-block">
+          <h3>Связано с</h3>
+          <div id="panel-related" class="chips"></div>
+        </section>
       </details>
-
-      <section id="panel-terms-wrap" class="panel-block" hidden>
-        <h3>Термины</h3>
-        <dl id="panel-terms" class="panel-dl"></dl>
-      </section>
-
-      <section class="panel-block panel-related">
-        <h3>Связано с</h3>
-        <div id="panel-related" class="chips"></div>
-      </section>
-
-      <div class="panel-own">
-        <button type="button" id="panel-studied" class="chip studied" aria-pressed="false">Отметить как изученное</button>
-        <details id="panel-note-wrap" class="panel-note">
-          <summary>Моя заметка</summary>
-          <textarea id="panel-note" rows="4" aria-label="Моя заметка к карточке"></textarea>
-        </details>
-      </div>
     </div>
   </aside>
 

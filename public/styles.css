@@ -91,11 +91,6 @@ h1 {
   margin: 0 0 8px;
 }
 
-.map-progress {
-  flex: none;
-  font-size: .8125rem;
-  color: var(--muted);
-}
 
 .map-lead {
   margin: -4px 0 12px;
@@ -111,17 +106,17 @@ h1 {
 
 .map-tools { display: none; }
 
-/* На узком телефоне схема не сжимается мельче 560px (текст ~11.5px),
+/* На узком телефоне схема не сжимается мельче 460px (текст ~11.5px при viewBox 560),
    а листается вбок внутри своей рамки — сама страница вбок не едет.
    Кнопка «Вписать в экран» показывает схему целиком. */
-@media (max-width: 583.98px) {
+@media (max-width: 483.98px) {
   .map-svg {
     overflow-x: auto;
     margin: 0 -12px;
     padding: 0 12px 4px;
     overscroll-behavior-x: contain;
   }
-  .map-svg svg { min-width: 560px; }
+  .map-svg svg { min-width: 460px; }
   .map-svg.fit svg { min-width: 0; }
   .map-tools {
     display: flex;
@@ -418,42 +413,22 @@ h1 {
 
 .chip:hover { opacity: .65; }
 
-/* ——— Переключатель «Просто / Под капотом» ——— */
+/* ——— «Подробнее» и пример ——— */
 
-.mode-switch {
-  display: inline-flex;
-  gap: 2px;
-  margin: 0 0 14px;
-  padding: 2px;
-  border: .5px solid var(--line);
-  border-radius: 999px;
+.panel-more {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: .5px solid var(--line);
 }
 
-.mode-switch button {
-  min-height: 32px;
-  padding: 4px 14px;
-  font: inherit;
-  font-size: .875rem;
-  color: var(--muted);
-  background: transparent;
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.mode-switch button[aria-pressed="true"] {
-  color: var(--purple-text);
-  background: var(--purple-fill);
-}
-
-/* ——— Пример вживую, изучено, заметка ——— */
-
-.panel-example summary,
-.panel-note summary {
+.panel-more summary {
+  padding: 10px 0;
   cursor: pointer;
   font-size: .9375rem;
   font-weight: 500;
 }
+
+.panel-more[open] summary { margin-bottom: 4px; }
 
 .panel-example pre {
   margin: 8px 0 0;
@@ -464,21 +439,7 @@ h1 {
   border-radius: 8px;
 }
 
-.panel-own {
-  margin: 24px 0 0;
-  padding-top: 16px;
-  border-top: .5px solid var(--line);
-}
-
-.chip.studied[aria-pressed="true"] {
-  color: var(--teal-text);
-  background: var(--teal-fill);
-  border-color: var(--teal-stroke);
-}
-
-.panel-note { margin: 14px 0 0; }
-
-.field, .panel-note textarea {
+.field {
   width: 100%;
   padding: 8px 12px;
   font: inherit;
@@ -489,12 +450,10 @@ h1 {
   border-radius: 8px;
 }
 
-.panel-note textarea { margin-top: 8px; resize: vertical; }
-
-.field:focus-visible, .panel-note textarea:focus-visible,
+.field:focus-visible,
 .text-btn:focus-visible, .nav-link:focus-visible, .term-link:focus-visible,
-.step-btn:focus-visible, .search-item:focus-visible, .mode-switch button:focus-visible,
-.panel-example summary:focus-visible, .panel-note summary:focus-visible, .diag summary:focus-visible {
+.step-btn:focus-visible, .search-item:focus-visible,
+.panel-more summary:focus-visible, .diag summary:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -691,16 +650,6 @@ h1 {
 
 .g-item dd { margin: 2px 0 0; color: var(--muted); }
 .g-item .text-btn { padding: 0; }
-
-.page-foot {
-  margin: 40px 0 0;
-  padding-top: 16px;
-  font-size: .875rem;
-  color: var(--muted);
-  border-top: .5px solid var(--line);
-}
-
-.page-foot p { margin: 0; }
 
 /* На компьютере полоса прилипает к верху и умещается в одну строку,
    на телефоне уезжает вместе со страницей, чтобы не отнимать экран. */

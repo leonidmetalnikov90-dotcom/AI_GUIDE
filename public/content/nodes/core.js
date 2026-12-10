@@ -106,7 +106,7 @@ export default {
       { term: 'Масштабирование', def: 'Добавить мощности, когда нагрузка растёт, и убрать лишние, когда спадает.' },
       { term: 'PUE', def: 'Насколько экономно здание тратит энергию: чем ближе к 1, тем лучше.' },
     ],
-    related: ['server', 'internet', 'claude'],
+    related: ['server', 'internet', 'claude', 'energy'],
   },
 
   server: {
@@ -142,7 +142,7 @@ export default {
       { term: 'SSD', def: 'Диск, на котором данные сохраняются и после выключения.' },
       { term: 'OOM', def: 'Out of memory: программе не хватило оперативной памяти, и система её остановила.' },
     ],
-    related: ['gpu', 'datacenter', 'railway'],
+    related: ['gpu', 'datacenter', 'railway', 'cpu'],
   },
 
   gpu: {

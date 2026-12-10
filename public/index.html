@@ -4,15 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Как устроен цифровой мир</title>
-  <meta name="description" content="Учебник со схемами: где живёт Claude, что такое облако, серверы, GPU, GitHub, Railway и как работает Telegram-бот на ИИ.">
+  <meta name="description" content="Личный учебник со схемами: где живёт Claude, как устроены запрос к ИИ, веб-проекты, деплой, ИИ-агенты, хостинг, безопасность и деньги.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23534AB7'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <nav class="topbar" aria-label="Навигация по учебнику">
+    <div class="topbar-inner">
+      <div class="search">
+        <input id="search" type="search" placeholder="Поиск по учебнику" autocomplete="off"
+               aria-label="Поиск по учебнику" aria-controls="search-results" aria-expanded="false">
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <div id="nav-links" class="nav-links"></div>
+    </div>
+  </nav>
+
   <main>
     <header>
       <h1>Как устроен цифровой мир</h1>
-      <p class="hint">Нажмите на любой блок, чтобы прочитать о нём.</p>
+      <p class="hint">Нажмите на любой блок или подчёркнутую стрелку, чтобы прочитать о нём.</p>
     </header>
 
     <div id="maps"></div>
@@ -21,13 +32,37 @@
     <button type="button" class="big-question" data-node="digital-world">
       Цифровой мир — параллельная вселенная?
     </button>
+
+    <section id="diagnostics" class="block-section">
+      <h2>Разбор поломок</h2>
+      <p class="map-lead">Реальные ситуации: симптом, что проверить первым, причина и как чинить.</p>
+      <div id="diag-list"></div>
+    </section>
+
+    <section id="glossary" class="block-section">
+      <h2>Словарь терминов</h2>
+      <input id="glossary-filter" class="field" type="search" placeholder="Найти термин" autocomplete="off" aria-label="Найти термин">
+      <dl id="glossary-list" class="glossary"></dl>
+      <p id="glossary-empty" class="map-lead" hidden>Ничего не нашлось.</p>
+    </section>
+
+    <footer class="page-foot">
+      <p>Отметки «Изучено» и заметки хранятся только в этом браузере.
+        <button type="button" id="export" class="text-btn">Скачать JSON</button> ·
+        <button type="button" id="import" class="text-btn">Загрузить JSON</button>
+        <span id="store-status" role="status"></span>
+      </p>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </footer>
   </main>
 
   <div id="overlay" class="overlay" hidden></div>
 
   <aside id="panel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
     <div class="panel-head">
+      <span class="panel-grip" aria-hidden="true"></span>
       <div>
+        <button type="button" id="panel-back" class="text-btn panel-back" hidden>← Назад</button>
         <p id="panel-sub" class="panel-sub"></p>
         <h2 id="panel-title"></h2>
       </div>
@@ -35,19 +70,50 @@
     </div>
     <div class="panel-content">
       <p id="panel-summary" class="panel-summary"></p>
+
+      <div id="mode-switch" class="mode-switch" role="group" aria-label="Глубина объяснения">
+        <button type="button" data-mode="simple" aria-pressed="true">Просто</button>
+        <button type="button" data-mode="deep" aria-pressed="false">Под капотом</button>
+      </div>
       <div id="panel-body" class="panel-body"></div>
-      <section id="panel-terms-wrap" class="panel-terms" hidden>
-        <h3>Термины</h3>
-        <dl id="panel-terms"></dl>
-      </section>
-      <section class="panel-analogy">
+
+      <section id="panel-analogy-wrap" class="panel-analogy">
         <h3>Аналогия</h3>
         <p id="panel-analogy"></p>
       </section>
-      <section class="panel-related">
-        <h3>Связано</h3>
+
+      <section id="panel-breaks-wrap" class="panel-block" hidden>
+        <h3>Где часто ломается</h3>
+        <ul id="panel-breaks" class="panel-list"></ul>
+      </section>
+
+      <section id="panel-money-wrap" class="panel-block" hidden>
+        <h3>Деньги и лимиты</h3>
+        <dl id="panel-money" class="panel-dl"></dl>
+      </section>
+
+      <details id="panel-example-wrap" class="panel-block panel-example" hidden>
+        <summary id="panel-example-title">Пример вживую</summary>
+        <pre><code id="panel-example"></code></pre>
+      </details>
+
+      <section id="panel-terms-wrap" class="panel-block" hidden>
+        <h3>Термины</h3>
+        <dl id="panel-terms" class="panel-dl"></dl>
+      </section>
+
+      <section class="panel-block panel-related">
+        <h3>Связано с</h3>
         <div id="panel-related" class="chips"></div>
       </section>
+
+      <div class="panel-own">
+        <button type="button" id="panel-studied" class="chip studied" aria-pressed="false">Отметить как изученное</button>
+        <details id="panel-note-wrap" class="panel-note">
+          <summary>Моя заметка</summary>
+          <textarea id="panel-note" rows="4" aria-label="Моя заметка к карточке"></textarea>
+        </details>
+      </div>
     </div>
   </aside>
 

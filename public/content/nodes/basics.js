@@ -32,7 +32,7 @@ export default {
       { term: 'Ватт', def: 'Единица мощности: сколько энергии прибор тратит каждую секунду.' },
       { term: 'Киловатт-час', def: 'Энергия, которую прибор мощностью 1000 ватт тратит за час; по ней считают счета.' },
     ],
-    related: ['electricity', 'datacenter', 'gpu'],
+    related: ['electricity', 'datacenter', 'gpu', 'power-sources'],
   },
 
   electricity: {
@@ -67,7 +67,7 @@ export default {
       { term: 'Сила тока', def: 'Сколько зарядов проходит по проводу за секунду; измеряется в амперах.' },
       { term: 'Переменный ток', def: 'Ток, который много раз в секунду меняет направление; такой идёт из розетки.' },
     ],
-    related: ['energy', 'transistor', 'server'],
+    related: ['energy', 'transistor', 'server', 'generator'],
   },
 
   transistor: {

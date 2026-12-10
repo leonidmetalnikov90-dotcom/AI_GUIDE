@@ -233,8 +233,9 @@ test('блоки одной схемы не налезают друг на др�
 const SIMPLE_CARDS = [
   'subscription', 'github', 'railway', 'bot', 'api', 'telegram', 'channels', 'you',
   'git-push', 'autodeploy', 'webhook', 'api-request',
+  'datacenter', 'server', 'gpu', 'claude', 'workspace', 'laptop', 'internet',
 ];
-const SIMPLE_MAPS = ['project-path'];
+const SIMPLE_MAPS = ['project-path', 'where-claude-lives'];
 const realWords = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const sentences = (s) => s.split(/(?<=[.!?…])\s+/).filter(Boolean);
 

@@ -234,8 +234,9 @@ const SIMPLE_CARDS = [
   'subscription', 'github', 'railway', 'bot', 'api', 'telegram', 'channels', 'you',
   'git-push', 'autodeploy', 'webhook', 'api-request',
   'datacenter', 'server', 'gpu', 'claude', 'workspace', 'laptop', 'internet',
+  'context-build', 'system-prompt', 'history', 'rag', 'api-gateway', 'tokenization', 'kv-cache', 'weights', 'streaming',
 ];
-const SIMPLE_MAPS = ['project-path', 'where-claude-lives'];
+const SIMPLE_MAPS = ['project-path', 'where-claude-lives', 'request-anatomy'];
 const realWords = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const sentences = (s) => s.split(/(?<=[.!?…])\s+/).filter(Boolean);
 

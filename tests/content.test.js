@@ -236,8 +236,9 @@ const SIMPLE_CARDS = [
   'datacenter', 'server', 'gpu', 'claude', 'workspace', 'laptop', 'internet',
   'context-build', 'system-prompt', 'history', 'rag', 'api-gateway', 'tokenization', 'kv-cache', 'weights', 'streaming',
   'database', 'browser', 'cloudflare', 'frontend', 'backend', 'cache-queue', 'external', 'https', 'rest-api', 'db-query',
+  'local-dev', 'branch', 'pull-request', 'commit', 'merge', 'docker-build', 'release-check', 'ci', 'logs',
 ];
-const SIMPLE_MAPS = ['project-path', 'where-claude-lives', 'request-anatomy', 'web-project'];
+const SIMPLE_MAPS = ['project-path', 'where-claude-lives', 'request-anatomy', 'web-project', 'code-path'];
 const realWords = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const sentences = (s) => s.split(/(?<=[.!?…])\s+/).filter(Boolean);
 

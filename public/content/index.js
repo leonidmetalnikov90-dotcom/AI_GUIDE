@@ -20,6 +20,7 @@
 //   Только обычный текст, без HTML (кроме code — он выводится как есть).
 
 import basics from './nodes/basics.js';
+import power from './nodes/power.js';
 import core from './nodes/core.js';
 import project from './nodes/project.js';
 import request from './nodes/request.js';
@@ -42,5 +43,5 @@ function merge(...parts) {
   return out;
 }
 
-export const NODES = merge(basics, core, project, request, web, cicd, agent, hosting, security);
+export const NODES = merge(basics, power, core, project, request, web, cicd, agent, hosting, security);
 export { MAPS, DIAGNOSTICS };

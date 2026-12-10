@@ -106,17 +106,17 @@ h1 {
 
 .map-tools { display: none; }
 
-/* На узком телефоне схема не сжимается мельче 560px (текст ~11.5px),
+/* На узком телефоне схема не сжимается мельче 460px (текст ~11.5px при viewBox 560),
    а листается вбок внутри своей рамки — сама страница вбок не едет.
    Кнопка «Вписать в экран» показывает схему целиком. */
-@media (max-width: 583.98px) {
+@media (max-width: 483.98px) {
   .map-svg {
     overflow-x: auto;
     margin: 0 -12px;
     padding: 0 12px 4px;
     overscroll-behavior-x: contain;
   }
-  .map-svg svg { min-width: 560px; }
+  .map-svg svg { min-width: 460px; }
   .map-svg.fit svg { min-width: 0; }
   .map-tools {
     display: flex;

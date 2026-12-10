@@ -229,27 +229,11 @@ test('блоки одной схемы не налезают друг на др�
 });
 
 // ——— Простой язык ———
-// Переписанные карточки и схемы. Список растёт по мере переписывания остальных.
-const SIMPLE_CARDS = [
-  'subscription', 'github', 'railway', 'bot', 'api', 'telegram', 'channels', 'you',
-  'git-push', 'autodeploy', 'webhook', 'api-request',
-  'datacenter', 'server', 'gpu', 'claude', 'workspace', 'laptop', 'internet',
-  'context-build', 'system-prompt', 'history', 'rag', 'api-gateway', 'tokenization', 'kv-cache', 'weights', 'streaming',
-  'database', 'browser', 'cloudflare', 'frontend', 'backend', 'cache-queue', 'external', 'https', 'rest-api', 'db-query',
-  'local-dev', 'branch', 'pull-request', 'commit', 'merge', 'docker-build', 'release-check', 'ci', 'logs',
-  'regular-bot', 'trigger', 'guardrails', 'agent-loop', 'agent-plan', 'tool-calling', 'agent-verify', 'agent-memory',
-  'context-window', 'mcp',
-  'paas', 'vps', 'gpu-server', 'serverless', 'ssh', 'nginx', 'docker-compose', 'local-llm', 'tunnel',
-  'secrets', 'budget-guard', 'model-routing', 'token-economics', 'leaked-secret', 'rate-limits',
-];
-const SIMPLE_MAPS = [
-  'project-path', 'where-claude-lives', 'request-anatomy', 'web-project', 'code-path', 'agent-vs-bot', 'where-to-run',
-  'security-money',
-];
+// Правила для всех карточек и схем: фраза до 12 слов, на схеме до 7 блоков и шагов.
 const realWords = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const sentences = (s) => s.split(/(?<=[.!?…])\s+/).filter(Boolean);
 
-for (const id of SIMPLE_CARDS) {
+for (const id of Object.keys(NODES)) {
   test(`${id}: простой язык — фразы до 12 слов, «Просто» до 70 слов`, () => {
     const node = NODES[id];
     for (const text of [node.summary, ...node.body]) {
@@ -261,9 +245,9 @@ for (const id of SIMPLE_CARDS) {
   });
 }
 
-test('простые схемы: до 7 блоков и до 7 шагов', () => {
-  for (const id of SIMPLE_MAPS) {
-    const map = MAPS.find((m) => m.id === id);
+test('схемы: до 7 блоков и до 7 шагов', () => {
+  for (const map of MAPS) {
+    const id = map.id;
     const boxes = map.boxes.filter((b) => b.kind !== 'container').length;
     assert.ok(boxes <= 7, `${id}: блоков ${boxes}, нужно до 7`);
     assert.ok(map.steps.length <= 7, `${id}: шагов ${map.steps.length}, нужно до 7`);

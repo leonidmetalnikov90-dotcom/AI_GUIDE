@@ -14,6 +14,39 @@
 
 export const MAPS = [
   {
+    id: 'basics',
+    title: 'Основы: от энергии до кода',
+    short: 'Основы',
+    lead: 'Как энергия превращается в цифры и код. С этого начинается всё остальное.',
+    viewBox: '0 0 560 770',
+    boxes: [
+      { node: 'energy',      x: 180, y: 30,  w: 200, h: 56, tone: 'neutral' },
+      { node: 'electricity', x: 180, y: 140, w: 200, h: 56, tone: 'neutral' },
+      { node: 'transistor',  x: 180, y: 250, w: 200, h: 56, tone: 'teal' },
+      { node: 'bits',        x: 180, y: 360, w: 200, h: 56, tone: 'teal' },
+      { node: 'encoding',    x: 180, y: 470, w: 200, h: 56, tone: 'purple', label: 'Цифры' },
+      { node: 'code',        x: 180, y: 580, w: 200, h: 56, tone: 'purple' },
+      { node: 'cpu',         x: 180, y: 690, w: 200, h: 56, tone: 'teal' },
+    ],
+    edges: [
+      { id: 'power',  x1: 280, y1: 86,  x2: 280, y2: 136, label: 'превращается в ток', labelX: 292, labelY: 111 },
+      { id: 'wires',  x1: 280, y1: 196, x2: 280, y2: 246, label: 'течёт по проводам', labelX: 292, labelY: 221 },
+      { id: 'switch', x1: 280, y1: 306, x2: 280, y2: 356, label: 'включает и выключает', labelX: 292, labelY: 331 },
+      { id: 'numbers', x1: 280, y1: 416, x2: 280, y2: 466, label: 'складываются в числа', labelX: 292, labelY: 441 },
+      { id: 'commands', x1: 280, y1: 526, x2: 280, y2: 576, label: 'записывают команды', labelX: 292, labelY: 551 },
+      { id: 'run',    x1: 280, y1: 636, x2: 280, y2: 686, label: 'попадает в процессор', labelX: 292, labelY: 661 },
+    ],
+    steps: [
+      { node: 'energy', text: 'Всё начинается с энергии: без неё ничего не происходит.' },
+      { node: 'electricity', edge: 'power', text: 'Энергию превращают в электричество и везут по проводам.' },
+      { node: 'transistor', edge: 'wires', text: 'Ток попадает в транзисторы, крошечные выключатели.' },
+      { node: 'bits', edge: 'switch', text: 'Включён — это 1, выключен — это 0.' },
+      { node: 'encoding', edge: 'numbers', text: 'Из нулей и единиц складываются числа, буквы, цвета и звук.' },
+      { node: 'code', edge: 'commands', text: 'Команды для компьютера тоже записывают числами, это и есть код.' },
+      { node: 'cpu', edge: 'run', text: 'Процессор из тех же транзисторов выполняет код миллиарды раз в секунду.' },
+    ],
+  },
+  {
     id: 'where-claude-lives',
     title: 'Где живёт Claude',
     short: 'Где живёт Claude',

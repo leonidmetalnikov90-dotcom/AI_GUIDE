@@ -171,7 +171,7 @@ export default {
       { term: 'Словарь токенизатора', def: 'Набор всех фрагментов текста, которые модель знает как отдельные токены.' },
       { term: 'BPE', def: 'Способ собрать словарь, склеивая самые частые пары символов в новые токены.' },
     ],
-    related: ['context-window', 'api', 'api-gateway'],
+    related: ['context-window', 'api', 'api-gateway', 'encoding'],
   },
 
   'api-gateway': {

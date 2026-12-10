@@ -56,7 +56,10 @@ for (const [id, node] of Object.entries(NODES)) {
     checkParagraphs(node.body, `${id}.body`, 160);
   });
 
-  if (node.essay) continue;
+  if (node.essay) {
+    if (node.deep) test(`${id}: «Под капотом»`, () => checkParagraphs(node.deep, `${id}.deep`, 170));
+    continue;
+  }
 
   test(`${id}: «Под капотом»`, () => {
     checkParagraphs(node.deep, `${id}.deep`, 170);

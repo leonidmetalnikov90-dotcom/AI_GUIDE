@@ -228,6 +228,37 @@ test('блоки одной схемы не налезают друг на др�
   }
 });
 
+// ——— Простой язык ———
+// Переписанные карточки и схемы. Список растёт по мере переписывания остальных.
+const SIMPLE_CARDS = [
+  'subscription', 'github', 'railway', 'bot', 'api', 'telegram', 'channels', 'you',
+  'git-push', 'autodeploy', 'webhook', 'api-request',
+];
+const SIMPLE_MAPS = ['project-path'];
+const realWords = (s) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+const sentences = (s) => s.split(/(?<=[.!?…])\s+/).filter(Boolean);
+
+for (const id of SIMPLE_CARDS) {
+  test(`${id}: простой язык — фразы до 12 слов, «Просто» до 70 слов`, () => {
+    const node = NODES[id];
+    for (const text of [node.summary, ...node.body]) {
+      for (const sn of sentences(text)) assert.ok(realWords(sn) <= 12, `${id}: длинная фраза (${realWords(sn)} слов): «${sn}»`);
+    }
+    assert.ok(realWords(node.analogy) <= 16, `${id}: аналогия длиннее 16 слов`);
+    const total = realWords(node.body.join(' '));
+    assert.ok(total <= 70, `${id}: в «Просто» ${total} слов, нужно до 70`);
+  });
+}
+
+test('простые схемы: до 7 блоков и до 7 шагов', () => {
+  for (const id of SIMPLE_MAPS) {
+    const map = MAPS.find((m) => m.id === id);
+    const boxes = map.boxes.filter((b) => b.kind !== 'container').length;
+    assert.ok(boxes <= 7, `${id}: блоков ${boxes}, нужно до 7`);
+    assert.ok(map.steps.length <= 7, `${id}: шагов ${map.steps.length}, нужно до 7`);
+  }
+});
+
 // ——— Разбор поломок ———
 
 test('разборы поломок заполнены и ссылаются на существующие карточки', () => {

@@ -1,4 +1,4 @@
-// Чистые функции: рисуют схемы, собирают словарь, поиск и прогресс.
+// Чистые функции: рисуют схемы, собирают словарь и поиск.
 // Работают и в браузере, и в Node — их проверяют тесты.
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -107,10 +107,8 @@ export function firstMapWithNode(maps, id) {
   return maps.find((m) => mapNodeIds(m).includes(id)) ?? null;
 }
 
-export function mapProgress(map, studied) {
-  const ids = mapNodeIds(map);
-  return { done: ids.filter((id) => studied[id]).length, total: ids.length };
-}
+// Есть ли такая карточка. Встроенные имена вроде «constructor» карточками не считаются.
+export const hasNode = (nodes, id) => typeof id === 'string' && Object.hasOwn(nodes, id);
 
 // ——— Словарь и поиск ———
 
@@ -164,30 +162,13 @@ export function search(index, query, limit = 8) {
 
 // #n=github — карточка, #d=bot-forgot — разбор поломки, #project-path — схема.
 export function parseHash(hash) {
-  const h = decodeURIComponent(String(hash).replace(/^#/, ''));
+  let h;
+  try {
+    h = decodeURIComponent(String(hash).replace(/^#/, ''));
+  } catch {
+    return {}; // битая ссылка вроде #%E0 — просто открываем страницу
+  }
   if (h.startsWith('n=')) return { node: h.slice(2) };
   if (h.startsWith('d=')) return { diag: h.slice(2) };
   return h ? { anchor: h } : {};
-}
-
-// ——— Прогресс и заметки ———
-
-export const STORE_VERSION = 1;
-
-export function emptyState() {
-  return { version: STORE_VERSION, studied: {}, notes: {}, mode: 'simple' };
-}
-
-// Принимает что угодно (localStorage, импортированный файл) и оставляет только понятное.
-export function sanitizeState(raw, nodes) {
-  const state = emptyState();
-  if (!raw || typeof raw !== 'object') return state;
-  for (const [id, v] of Object.entries(raw.studied ?? {})) {
-    if (nodes[id] && v === true) state.studied[id] = true;
-  }
-  for (const [id, v] of Object.entries(raw.notes ?? {})) {
-    if (nodes[id] && typeof v === 'string' && v.trim()) state.notes[id] = v.slice(0, 5000);
-  }
-  if (raw.mode === 'deep') state.mode = 'deep';
-  return state;
 }

@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  escapeXml, boxLayout, renderMapSvg, mapNodeIds, mapProgress, firstMapWithNode,
-  buildGlossary, buildSearchIndex, search, parseHash, sanitizeState,
+  escapeXml, boxLayout, renderMapSvg, mapNodeIds, firstMapWithNode,
+  buildGlossary, buildSearchIndex, search, parseHash, hasNode,
 } from '../public/render.js';
 import { NODES, MAPS, DIAGNOSTICS } from '../public/content/index.js';
 
@@ -58,23 +58,22 @@ test('стрелки с маркерами: на конце у всех, в на
   }
 });
 
-test('«Путь проекта»: новые узлы и все ключевые стрелки кликабельны', () => {
+test('«Путь проекта»: ключевые блоки на месте и все стрелки-механизмы кликабельны', () => {
   const map = MAPS.find((m) => m.id === 'project-path');
   const svg = renderMapSvg(map, NODES);
-  for (const id of ['database', 'secrets', 'logs', 'channels', 'subscription', 'api']) {
+  for (const id of ['subscription', 'github', 'railway', 'bot', 'api', 'telegram', 'channels', 'you']) {
     assert.match(svg, new RegExp(`data-node="${id}"`), `нет блока ${id}`);
   }
-  for (const id of ['git-push', 'autodeploy', 'api-request', 'webhook', 'db-query', 'streaming']) {
+  for (const id of ['git-push', 'autodeploy', 'api-request', 'webhook']) {
     assert.match(svg, new RegExp(`class="edge-label" data-node="${id}"`), `стрелка ${id} не кликабельна`);
   }
 });
 
-test('mapNodeIds и прогресс по схеме', () => {
+test('mapNodeIds и поиск схемы по узлу', () => {
   const map = MAPS.find((m) => m.id === 'where-claude-lives');
   const ids = mapNodeIds(map);
   assert.equal(ids.filter((id) => id === 'gpu').length, 1, 'повторы убраны');
   assert.ok(ids.includes('internet'), 'кликабельная стрелка входит в схему');
-  assert.deepEqual(mapProgress(map, { gpu: true, internet: true, telegram: true }), { done: 2, total: ids.length });
   assert.equal(firstMapWithNode(MAPS, 'internet').id, 'where-claude-lives');
   assert.equal(firstMapWithNode(MAPS, 'digital-world'), null);
 });
@@ -102,19 +101,12 @@ test('parseHash: карточка, поломка, якорь схемы', () =>
   assert.deepEqual(parseHash('#d=bot-forgot'), { diag: 'bot-forgot' });
   assert.deepEqual(parseHash('#project-path'), { anchor: 'project-path' });
   assert.deepEqual(parseHash(''), {});
+  assert.deepEqual(parseHash('#%E0%A4%A'), {}, 'битая ссылка не роняет страницу');
 });
 
-test('sanitizeState оставляет только известные карточки и строки', () => {
-  const s = sanitizeState({
-    studied: { github: true, nope: true, gpu: 'yes' },
-    notes: { github: 'проверить ветку', ghost: 'x', gpu: 42, api: '   ' },
-    mode: 'deep',
-  }, NODES);
-  assert.deepEqual(s.studied, { github: true });
-  assert.deepEqual(s.notes, { github: 'проверить ветку' });
-  assert.equal(s.mode, 'deep');
-  assert.deepEqual(sanitizeState('мусор', NODES).studied, {});
-  assert.equal(sanitizeState({ mode: 'hack' }, NODES).mode, 'simple');
+test('hasNode не принимает встроенные имена объекта за карточки', () => {
+  assert.ok(hasNode(NODES, 'github'));
+  for (const bad of ['constructor', 'toString', '__proto__', 'nope', undefined]) assert.ok(!hasNode(NODES, bad), String(bad));
 });
 
 test('рамки-контейнеры рисуются раньше стрелок, чтобы не закрывать их', () => {
